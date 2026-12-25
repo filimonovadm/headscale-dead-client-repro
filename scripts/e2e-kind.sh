@@ -16,7 +16,7 @@ node=$cluster-control-plane
 tmp=$(mktemp -d)
 export KUBECONFIG=$tmp/kubeconfig # never the user's own
 
-# shellcheck disable=SC2329 # called by the trap
+# shellcheck disable=SC2317,SC2329 # called by the trap
 cleanup() {
   status=$?
   trap - EXIT

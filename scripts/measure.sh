@@ -61,7 +61,7 @@ mkdir -p "$out"
 
 # Remove only what carries this run's label. A `docker run` that was in flight
 # when we were interrupted can still create a container, so look several times.
-# shellcheck disable=SC2329 # called by the trap
+# shellcheck disable=SC2317,SC2329 # called by the trap
 cleanup() {
   status=$?
   trap - EXIT
