@@ -1,71 +1,72 @@
-headscale 0.27.1: starting two servers
-both clients are cut off now. What does headscale say?
-time     default    tcp_retries2=8
-0s       online     online
-15s      online     online
-30s      online     online
-45s      online     online
-61s      online     online
-76s      online     online
-91s      online     online
-106s     online     online
-121s     online     online
-137s     online     online
-152s     online     online
-167s     online     online
-182s     online     offline
-197s     online     offline
-213s     online     offline
-228s     online     offline
-243s     online     offline
-258s     online     offline
-273s     online     offline
-288s     online     offline
-304s     online     offline
-319s     online     offline
-334s     online     offline
-349s     online     offline
-365s     online     offline
-380s     online     offline
-395s     online     offline
-410s     online     offline
-425s     online     offline
-441s     online     offline
-456s     online     offline
-471s     online     offline
-486s     online     offline
-501s     online     offline
-516s     online     offline
-532s     online     offline
-547s     online     offline
-562s     online     offline
-577s     online     offline
-592s     online     offline
-607s     online     offline
-623s     online     offline
-638s     online     offline
-653s     online     offline
-668s     online     offline
-684s     online     offline
-699s     online     offline
-714s     online     offline
-729s     online     offline
-744s     online     offline
-759s     online     offline
-775s     online     offline
-790s     online     offline
-805s     online     offline
-820s     online     offline
-835s     online     offline
-850s     online     offline
-866s     online     offline
-881s     online     offline
-896s     online     offline
-911s     online     offline
-926s     online     offline
-942s     online     offline
-957s     online     offline
-972s     online     offline
-987s     online     offline
-1002s    online     offline
-1017s    offline    offline
+headscale 0.27.1: starting three servers
+all clients are cut off now. What does headscale say?
+time     default    tcp_keepalive_* tcp_retries2=8
+0s       online     online          online
+16s      online     online          online
+31s      online     online          online
+46s      online     online          online
+61s      online     online          online
+76s      online     online          online
+92s      online     online          online
+107s     online     online          online
+122s     online     online          online
+137s     online     online          online
+152s     online     online          online
+168s     online     online          online
+183s     online     online          offline
+198s     online     online          offline
+213s     online     online          offline
+229s     online     online          offline
+244s     online     online          offline
+259s     online     online          offline
+274s     online     online          offline
+289s     online     online          offline
+305s     online     online          offline
+320s     online     online          offline
+335s     online     online          offline
+350s     online     online          offline
+365s     online     online          offline
+381s     online     online          offline
+396s     online     online          offline
+411s     online     online          offline
+426s     online     online          offline
+441s     online     online          offline
+457s     online     online          offline
+472s     online     online          offline
+487s     online     online          offline
+502s     online     online          offline
+517s     online     online          offline
+533s     online     online          offline
+548s     online     online          offline
+563s     online     online          offline
+578s     online     online          offline
+594s     online     online          offline
+609s     online     online          offline
+624s     online     online          offline
+639s     online     online          offline
+654s     online     online          offline
+670s     online     online          offline
+685s     online     online          offline
+700s     online     online          offline
+715s     online     online          offline
+730s     online     online          offline
+746s     online     online          offline
+761s     online     online          offline
+776s     online     online          offline
+791s     online     online          offline
+806s     online     online          offline
+822s     online     online          offline
+837s     online     online          offline
+852s     online     online          offline
+867s     online     online          offline
+882s     online     online          offline
+898s     online     online          offline
+913s     online     online          offline
+928s     online     online          offline
+943s     online     online          offline
+958s     online     online          offline
+974s     online     online          offline
+989s     online     online          offline
+1004s    online     online          offline
+1019s    online     online          offline
+1034s    offline    offline         offline
