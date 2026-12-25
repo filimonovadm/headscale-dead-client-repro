@@ -1,4 +1,4 @@
-# headscale config used by scripts/measure.sh only. The chart has its own.
+# headscale config for repro.sh
 server_url: http://hs:8080
 listen_addr: 0.0.0.0:8080
 metrics_listen_addr: 0.0.0.0:9090
