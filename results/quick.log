@@ -1,0 +1,42 @@
+headscale: headscale version v0.27.1+dirty (headscale/headscale:0.27.1)
+tailscale: 1.86.5 (tailscale/tailscale:v1.86.5)
+kernel:    7.0.14-linuxkit
+sysctls in the server's network namespace:
+  net.ipv4.tcp_retries2 = 15
+  net.ipv4.tcp_keepalive_time = 60
+  net.ipv4.tcp_keepalive_intvl = 10
+  net.ipv4.tcp_keepalive_probes = 6
+client connection: 172.28.0.3:51266
+keepalive timer of this connection, once a second for 30 s:
+  1 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,9.118sec,0)
+  2 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,8.115sec,0)
+  3 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,7.112sec,0)
+  4 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,6.110sec,0)
+  5 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,5.108sec,0)
+  6 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,4.107sec,0)
+  7 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,3.105sec,0)
+  8 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,2.103sec,0)
+  9 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,1.076sec,0)
+  10 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,,0)
+  11 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,13sec,0)
+  12 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,12sec,0)
+  13 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,11sec,0)
+  14 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,10sec,0)
+  15 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,9.802sec,0)
+  16 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,8.800sec,0)
+  17 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,7.799sec,0)
+  18 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,6.797sec,0)
+  19 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,5.788sec,0)
+  20 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,4.786sec,0)
+  21 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,3.784sec,0)
+  22 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,2.783sec,0)
+  23 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,1.781sec,0)
+  24 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,777ms,0)
+  25 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,14sec,0)
+  26 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,13sec,0)
+  27 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,12sec,0)
+  28 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,11sec,0)
+  29 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,10sec,0)
+  30 0      0      [::ffff:172.28.0.2]:8080 [::ffff:172.28.0.3]:51266 timer:(keepalive,9.907sec,0)
+30 keepalive samples, longest time left 14.000 s
+PASS: tcp_keepalive_time is 60, but the timer never exceeds 15 s. headscale ignores the sysctl.

@@ -1,0 +1,66 @@
+variant:   keepalive
+run:       1
+headscale: headscale version v0.27.1+dirty (headscale/headscale:0.27.1)
+tailscale: 1.86.5 (tailscale/tailscale:v1.86.5)
+kernel:    7.0.14-linuxkit
+sysctls in the server's network namespace:
+  net.ipv4.tcp_retries2 = 15
+  net.ipv4.tcp_keepalive_time = 60
+  net.ipv4.tcp_keepalive_intvl = 10
+  net.ipv4.tcp_keepalive_probes = 6
+client connection: 172.22.0.3:51898
+client cut at 2026-12-25T08:37:40Z, waiting for the server socket to disappear
+0s ESTAB 0      0      [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(keepalive,8.027sec,0)
+20s ESTAB 0      0      [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(keepalive,9.760sec,1)
+40s ESTAB 0      0      [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(keepalive,4.976sec,2)
+60s ESTAB 0      63     [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,5.267sec,5)
+80s ESTAB 0      63     [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,25sec,7)
+100s ESTAB 0      63     [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,5.190sec,7)
+120s ESTAB 0      126    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,38sec,8)
+140s ESTAB 0      126    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,17sec,8)
+160s ESTAB 0      189    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,,8)
+180s ESTAB 0      189    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min26sec,9)
+200s ESTAB 0      189    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min7sec,9)
+220s ESTAB 0      252    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,47sec,9)
+240s ESTAB 0      252    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,26sec,9)
+260s ESTAB 0      252    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,6.830sec,9)
+280s ESTAB 0      315    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min47sec,10)
+300s ESTAB 0      315    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min27sec,10)
+320s ESTAB 0      378    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min7sec,10)
+340s ESTAB 0      378    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,47sec,10)
+360s ESTAB 0      378    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,27sec,10)
+380s ESTAB 0      441    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,8.209sec,10)
+400s ESTAB 0      441    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min50sec,11)
+420s ESTAB 0      441    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min30sec,11)
+440s ESTAB 0      504    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min10sec,11)
+460s ESTAB 0      504    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,50sec,11)
+480s ESTAB 0      567    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,30sec,11)
+500s ESTAB 0      567    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,10sec,11)
+520s ESTAB 0      567    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min53sec,12)
+540s ESTAB 0      630    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min33sec,12)
+560s ESTAB 0      630    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min13sec,12)
+580s ESTAB 0      630    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,54sec,12)
+600s ESTAB 0      693    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,33sec,12)
+620s ESTAB 0      693    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,13sec,12)
+640s ESTAB 0      756    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min56sec,13)
+660s ESTAB 0      756    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min36sec,13)
+680s ESTAB 0      756    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min16sec,13)
+700s ESTAB 0      819    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,56sec,13)
+720s ESTAB 0      819    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,36sec,13)
+740s ESTAB 0      882    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,16sec,13)
+760s ESTAB 0      882    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min59sec,14)
+780s ESTAB 0      882    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min39sec,14)
+800s ESTAB 0      945    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min19sec,14)
+820s ESTAB 0      945    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,59sec,14)
+840s ESTAB 0      945    [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,39sec,14)
+860s ESTAB 0      1008   [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,18sec,14)
+880s ESTAB 0      1008   [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,,14)
+900s ESTAB 0      1071   [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min42sec,15)
+920s ESTAB 0      1071   [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min22sec,15)
+940s ESTAB 0      1071   [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1min2sec,15)
+960s ESTAB 0      1134   [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,42sec,15)
+980s ESTAB 0      1134   [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,21sec,15)
+1000s ESTAB 0      1134   [::ffff:172.22.0.2]:8080 [::ffff:172.22.0.3]:51898 timer:(on,1.737sec,15)
+1005s socket gone
+finished at 2026-12-25T08:54:26Z
+result: 1005 seconds

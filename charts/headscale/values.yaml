@@ -1,0 +1,97 @@
+image:
+  repository: headscale/headscale
+  tag: "" # empty = the chart's appVersion (0.27.1)
+
+# URL that clients use to reach headscale.
+# Empty = the Service address, which works only inside the cluster.
+serverUrl: ""
+
+# Merged over the built-in headscale config (templates/configmap.yaml).
+extraConfig: {}
+
+# How fast the kernel gives up on a client that vanished without closing its
+# connection. net.ipv4.tcp_retries2 is set for the headscale pod only.
+deadPeer:
+  # initContainer: a privileged init container writes it once. No kubelet change,
+  #                but the cluster must admit a privileged init container.
+  # podSysctl:     set in the pod spec, nothing privileged. tcp_retries2 is an
+  #                "unsafe" sysctl: every kubelet that may run this pod needs
+  #                --allowed-unsafe-sysctls=net.ipv4.tcp_retries2. Otherwise the
+  #                kubelet rejects the pod and the ReplicaSet creates new ones
+  #                without a pause: hundreds of failed pods in a minute.
+  # none:          keep the kernel default (15).
+  method: initContainer
+  # Do not go below 8: RFC 1122 asks for at least 100 seconds.
+  retries2: 8
+  initImage: busybox:1.37.0
+
+# This does not affect headscale's sockets: Go sets its own keepalive timers on
+# every connection it accepts, and they win over these sysctls.
+# Other processes in the pod's network namespace may use them.
+tcpKeepalives:
+  enabled: false
+  time: 60
+  intvl: 10
+  probes: 6
+
+# Without persistence, headscale loses its keys and nodes when the pod is replaced.
+persistence:
+  enabled: false
+  size: 1Gi
+  storageClassName: "" # empty = the cluster default
+
+resources: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# Needs the Prometheus Operator CRDs.
+serviceMonitor:
+  enabled: false
+  interval: 30s
+  labels: {}
+
+alerts:
+  # none, PrometheusRule (Prometheus Operator) or VMRule (VictoriaMetrics Operator)
+  kind: none
+  labels: {}
+  # Value of the "job" label on headscale's metrics. Empty = the Service name,
+  # which is what the ServiceMonitor above gives.
+  # If this is wrong, the absent() part of HeadscaleDown fires permanently.
+  job: ""
+  churn:
+    # Fires when more than `threshold` client sessions ended within `window`,
+    # for `for`. This is a starting point, not a measured value: raise it for
+    # a large tailnet.
+    threshold: 20
+    window: 15m
+    for: 5m
+    severity: warning
+  down:
+    for: 5m
+    severity: critical
+
+# Optional Tailscale subnet router, in userspace mode.
+subnetRouter:
+  enabled: false
+  image: tailscale/tailscale:v1.86.5
+  hostname: subnet-router
+  routes: [] # for example ["10.0.0.0/16"]; approve them in headscale
+  # Existing Secret with a reusable pre-auth key. The router keeps no state: it
+  # registers as a new node each time its pod is replaced, and the routes of
+  # that node need approval again, by hand or with autoApprovers in the policy.
+  authKeySecret:
+    name: subnet-router-auth
+    key: authkey
+  resources: {}
+  # Keep the router on on-demand nodes. The label depends on your cluster, for
+  # example with Karpenter:
+  #   nodeAffinity:
+  #     requiredDuringSchedulingIgnoredDuringExecution:
+  #       nodeSelectorTerms:
+  #         - matchExpressions:
+  #             - key: karpenter.sh/capacity-type
+  #               operator: In
+  #               values: [on-demand]
+  nodeAffinity: {}
+  tolerations: []

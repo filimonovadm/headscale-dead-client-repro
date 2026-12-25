@@ -1,0 +1,92 @@
+# Run by scripts/check-chart.sh, which renders rules.yaml from the chart.
+rule_files:
+  - rules.yaml
+evaluation_interval: 1m
+
+tests:
+  - name: churn fires on sustained reconnects
+    interval: 1m
+    input_series:
+      - series: up{job="t-headscale"}
+        values: 1x60
+      - series: headscale_mapresponse_ended_total{job="t-headscale", reason="done"}
+        values: 0+4x60
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: HeadscaleSessionChurn
+        exp_alerts:
+          - exp_labels:
+              job: t-headscale
+              severity: warning
+            exp_annotations:
+              summary: Clients keep reconnecting to headscale
+              description: 60 client sessions ended in the last 15m. Look for a flapping client or network.
+      - eval_time: 30m
+        alertname: HeadscaleDown
+        exp_alerts: []
+
+  - name: churn is silent at a normal rate, one reconnect every five minutes
+    interval: 5m
+    input_series:
+      - series: headscale_mapresponse_ended_total{job="t-headscale", reason="done"}
+        values: 0+1x24
+    promql_expr_test:
+      # The series is really there, so silence is not an empty query.
+      - expr: headscale_mapresponse_ended_total
+        eval_time: 60m
+        exp_samples:
+          - labels: headscale_mapresponse_ended_total{job="t-headscale", reason="done"}
+            value: 12
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: HeadscaleSessionChurn
+        exp_alerts: []
+      - eval_time: 60m
+        alertname: HeadscaleSessionChurn
+        exp_alerts: []
+
+  - name: down fires when the scrape fails
+    interval: 1m
+    input_series:
+      - series: up{job="t-headscale"}
+        values: 1x9 0x20
+    alert_rule_test:
+      - eval_time: 9m
+        alertname: HeadscaleDown
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: HeadscaleDown
+        exp_alerts:
+          - exp_labels:
+              job: t-headscale
+              severity: critical
+            exp_annotations: &down
+              summary: headscale is down or not scraped
+              description: Prometheus cannot scrape job t-headscale, or has no such target.
+
+  - name: down fires when the target is missing
+    interval: 1m
+    input_series:
+      - series: up{job="something-else"}
+        values: 1x30
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: HeadscaleDown
+        exp_alerts:
+          - exp_labels:
+              job: t-headscale
+              severity: critical
+            exp_annotations: *down
+
+  - name: nothing fires on a fresh healthy server without a session metric
+    interval: 1m
+    input_series:
+      - series: up{job="t-headscale"}
+        values: 1x60
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: HeadscaleSessionChurn
+        exp_alerts: []
+      - eval_time: 30m
+        alertname: HeadscaleDown
+        exp_alerts: []

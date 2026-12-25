@@ -1,0 +1,96 @@
+{{- $dp := .Values.deadPeer }}
+{{- if not (has $dp.method (list "podSysctl" "initContainer" "none")) }}
+{{- fail (printf "deadPeer.method must be podSysctl, initContainer or none, not %q" (toString $dp.method)) }}
+{{- end }}
+{{- if lt (int $dp.retries2) 1 }}
+{{- fail "deadPeer.retries2 must be a positive number" }}
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "headscale.fullname" . }}
+  labels:
+    {{- include "headscale.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "headscale.selector" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "headscale.labels" . | nindent 8 }}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      {{- with include "headscale.sysctls" . | trim }}
+      securityContext:
+        sysctls:
+          {{- . | nindent 10 }}
+      {{- end }}
+      {{- if eq $dp.method "initContainer" }}
+      initContainers:
+        - name: tcp-retries2
+          image: {{ $dp.initImage }}
+          command: ["sh", "-c", "echo {{ int $dp.retries2 }} > /proc/sys/net/ipv4/tcp_retries2"]
+          securityContext:
+            privileged: true
+            runAsUser: 0
+      {{- end }}
+      containers:
+        - name: headscale
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          args: ["serve"]
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: metrics
+              containerPort: 9090
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          {{- with .Values.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          volumeMounts:
+            - name: config
+              mountPath: /etc/headscale
+            - name: data
+              mountPath: /var/lib/headscale
+            - name: run
+              mountPath: /var/run/headscale
+      volumes:
+        - name: config
+          configMap:
+            name: {{ include "headscale.fullname" . }}
+        - name: run
+          emptyDir: {}
+        - name: data
+          {{- if .Values.persistence.enabled }}
+          persistentVolumeClaim:
+            claimName: {{ include "headscale.fullname" . }}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

@@ -1,0 +1,24 @@
+variant:   retries2
+run:       3
+headscale: headscale version v0.27.1+dirty (headscale/headscale:0.27.1)
+tailscale: 1.86.5 (tailscale/tailscale:v1.86.5)
+kernel:    7.0.14-linuxkit
+sysctls in the server's network namespace:
+  net.ipv4.tcp_retries2 = 8
+  net.ipv4.tcp_keepalive_time = 7200
+  net.ipv4.tcp_keepalive_intvl = 75
+  net.ipv4.tcp_keepalive_probes = 9
+client connection: 172.26.0.3:42286
+client cut at 2026-12-25T08:37:40Z, waiting for the server socket to disappear
+1s ESTAB 0      0      [::ffff:172.26.0.2]:8080 [::ffff:172.26.0.3]:42286 timer:(keepalive,8.072sec,0)
+21s ESTAB 0      0      [::ffff:172.26.0.2]:8080 [::ffff:172.26.0.3]:42286 timer:(keepalive,9.684sec,1)
+41s ESTAB 0      0      [::ffff:172.26.0.2]:8080 [::ffff:172.26.0.3]:42286 timer:(keepalive,4.867sec,2)
+61s ESTAB 0      63     [::ffff:172.26.0.2]:8080 [::ffff:172.26.0.3]:42286 timer:(on,1.144sec,4)
+81s ESTAB 0      63     [::ffff:172.26.0.2]:8080 [::ffff:172.26.0.3]:42286 timer:(on,1.221sec,6)
+101s ESTAB 0      63     [::ffff:172.26.0.2]:8080 [::ffff:172.26.0.3]:42286 timer:(on,7.522sec,7)
+121s ESTAB 0      126    [::ffff:172.26.0.2]:8080 [::ffff:172.26.0.3]:42286 timer:(on,40sec,8)
+141s ESTAB 0      126    [::ffff:172.26.0.2]:8080 [::ffff:172.26.0.3]:42286 timer:(on,20sec,8)
+161s ESTAB 0      126    [::ffff:172.26.0.2]:8080 [::ffff:172.26.0.3]:42286 timer:(on,102ms,8)
+165s socket gone
+finished at 2026-12-25T08:40:26Z
+result: 165 seconds

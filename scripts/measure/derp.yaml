@@ -1,0 +1,11 @@
+# headscale does not start with an empty DERP map. This relay does not exist.
+# The test needs no relay: only the control connection is measured.
+regions:
+  900:
+    regionid: 900
+    regioncode: none
+    regionname: Placeholder
+    nodes:
+      - name: 900a
+        regionid: 900
+        hostname: derp.invalid

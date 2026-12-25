@@ -1,0 +1,27 @@
+# headscale config used by scripts/measure.sh only. The chart has its own.
+server_url: http://hs:8080
+listen_addr: 0.0.0.0:8080
+metrics_listen_addr: 0.0.0.0:9090
+noise:
+  private_key_path: /var/lib/headscale/noise_private.key
+prefixes:
+  v4: 100.64.0.0/10
+  v6: fd7a:115c:a1e0::/48
+derp:
+  server:
+    enabled: false
+  urls: []
+  paths:
+    - /etc/headscale/derp.yaml
+  auto_update_enabled: false
+database:
+  type: sqlite
+  sqlite:
+    path: /var/lib/headscale/db.sqlite
+log:
+  level: debug
+dns:
+  magic_dns: false
+  override_local_dns: false
+  base_domain: tailnet.internal
+unix_socket: /var/run/headscale/headscale.sock

@@ -1,0 +1,11 @@
+headscale {{ .Values.image.tag | default .Chart.AppVersion }} is reachable at {{ include "headscale.serverUrl" . }}
+{{- if eq .Values.deadPeer.method "podSysctl" }}
+
+deadPeer.method is podSysctl. If pods pile up as SysctlForbidden, the
+kubelet does not allow net.ipv4.tcp_retries2. Allow it with
+--allowed-unsafe-sysctls, or upgrade with --set deadPeer.method=initContainer.
+{{- end }}
+{{- if not .Values.persistence.enabled }}
+
+persistence.enabled is false: keys and nodes are lost when the pod is replaced.
+{{- end }}

@@ -1,0 +1,18 @@
+creating kind cluster ghost-e2e-084649-39454
+[podSysctl] tcp_retries2 in the pod: 8, on the node: 15
+[podSysctl] headscale_mapresponse_ended_total: 0 before, 3 after 3 reconnects
+[podSysctl] 0      0      [::ffff:10.244.0.5]:8080 [::ffff:10.244.0.13]:33134 timer:(keepalive,8.867sec,0)
+[podSysctl] client 10.244.0.13:33134 cut
+[podSysctl] server socket gone after 112s
+[podSysctl] headscale_mapresponse_ended_total: 4 after the dead session timed out
+[podSysctl] PASS
+[initContainer] tcp_retries2 in the pod: 8, on the node: 15
+[initContainer] headscale_mapresponse_ended_total: 0 before, 3 after 3 reconnects
+[initContainer] 0      0      [::ffff:10.244.0.6]:8080 [::ffff:10.244.0.14]:42524 timer:(keepalive,8.862sec,0)
+[initContainer] client 10.244.0.14:42524 cut
+[initContainer] server socket gone after 112s
+[initContainer] headscale_mapresponse_ended_total: 4 after the dead session timed out
+[initContainer] PASS
+e2e passed
+Deleting cluster "ghost-e2e-084649-39454" ...
+Deleted nodes: ["ghost-e2e-084649-39454-control-plane"]

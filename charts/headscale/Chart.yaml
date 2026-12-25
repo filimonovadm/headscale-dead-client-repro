@@ -1,0 +1,7 @@
+apiVersion: v2
+name: headscale
+description: Small headscale chart that drops dead client connections sooner
+type: application
+version: 0.1.0
+appVersion: 0.27.1
+kubeVersion: ">=1.29.0-0"
